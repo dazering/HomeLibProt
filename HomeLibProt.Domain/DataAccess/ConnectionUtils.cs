@@ -25,14 +25,24 @@ public static class ConnectionUtils {
 
     public static async Task WithConnectionAsync(DbConnection connection, Func<DbConnection, Task> action) {
         await connection.OpenAsync();
-        await action(connection);
-        await connection.CloseAsync();
+        try {
+            await action(connection);
+            await connection.CloseAsync();
+        } catch {
+            await connection.CloseAsync();
+            throw;
+        }
     }
 
     public static async Task<T> WithConnectionAsync<T>(DbConnection connection, Func<DbConnection, Task<T>> action) {
         await connection.OpenAsync();
-        var result = await action(connection);
-        await connection.CloseAsync();
-        return result;
+        try {
+            var result = await action(connection);
+            await connection.CloseAsync();
+            return result;
+        } catch {
+            await connection.CloseAsync();
+            throw;
+        }
     }
 }
