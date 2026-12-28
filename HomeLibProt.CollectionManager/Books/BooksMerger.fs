@@ -16,12 +16,7 @@ type BooksMergerParameters =
         ProgressReport: string -> unit
     }
 
-type ArchiveInfo =
-    {
-        Entries: string array
-        Path: string
-        LastOne: bool
-    }
+type ArchiveInfo = { Entries: string array; Path: string }
 
 type NewArchive =
     {
@@ -117,15 +112,9 @@ let private mapArchiveEntriesToNewArchive (archiveEntries: ArchiveEntry array) :
         archiveEntries
         |> Array.groupBy (fun c -> c.ArchivePath)
         |> Array.map (fun (archive, entries) ->
-            let firstAndLastBook = archive |> getFirstAndLastBook
-
             {
                 Path = archive
                 Entries = entries |> Array.map (fun e -> e.EntryName)
-                LastOne =
-                    entries
-                    |> Array.map (fun e -> e.EntryName |> Path.GetFileNameWithoutExtension)
-                    |> Array.contains (firstAndLastBook.Last.ToString())
             })
 
     {
