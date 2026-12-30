@@ -178,6 +178,7 @@ let megreBooksAsync (parameters: BooksMergerParameters) : Task<unit> =
 
         let newArchives =
             getArchiveEntries archives
+            |> Seq.distinctBy (fun a -> a.EntryName)
             |> Seq.chunkBySize parameters.ArchiveSize
             |> Seq.map mapArchiveEntriesToNewArchive
 
