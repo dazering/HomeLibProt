@@ -57,7 +57,11 @@ let private copyEntriesAsync
             let newEntry = outputArchive.CreateEntry(entry, CompressionLevel.SmallestSize)
             let entryToCopy = targetArchive.GetEntry entry
 
-            do! copyEntryAsync entryToCopy newEntry
+            try
+                do! copyEntryAsync entryToCopy newEntry
+            with :? InvalidDataException as e ->
+                newEntry.Delete()
+                Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e).Throw()
     }
 
 let private copyArchiveAsync (outputArchive: ZipArchive) (archiveInfo: ArchiveInfo) : Task<unit> =
