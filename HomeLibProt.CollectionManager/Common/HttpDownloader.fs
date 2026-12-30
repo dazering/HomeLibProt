@@ -2,6 +2,7 @@ module HomeLibProt.CollectionManager.Common.HttpDownloader
 
 open System
 open System.IO
+open System.Net
 open System.Net.Http
 open System.Threading.Tasks
 open System.Net.Http.Headers
@@ -31,6 +32,12 @@ let private isAcceptRangeSupported (response: HttpResponseMessage) : Task<bool> 
         | [| "bytes" |] -> return true
         | _ -> return false
     }
+
+let private ensurePartitialContentResponseCode (response: HttpResponseMessage) : HttpResponseMessage =
+    if response.StatusCode = HttpStatusCode.PartialContent |> not then
+        raise (InvalidOperationException $"Expected 206 HTTP Status Code")
+
+    response
 
 let private saveResponse (fs: FileStream) (response: HttpResponseMessage) : Task<unit> =
     task { do! response.Content.CopyToAsync fs }
@@ -91,7 +98,7 @@ let private downloadRangeFileWithRetryAsync
                 use requestMessage =
                     uri |> getRequestMessage |> addRangeHeaderToRequestMessage fs.Length
 
-                return! sendRequest httpClient (saveResponse fs) requestMessage
+                return! sendRequest httpClient (ensurePartitialContentResponseCode >> saveResponse fs) requestMessage
             }
 
         do! doWithRetry (makeReportMessageForDownloadingFile fileName) reportProgress makeRequest retries
