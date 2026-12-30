@@ -74,6 +74,7 @@ let private getNewArchiveName (prefix: string) (newArchive: NewArchive) : string
 let private copyNewArchiveAsync
     (path: string)
     (prefix: string)
+    (deleteArchives: bool)
     (progressReport: string -> unit)
     (newArchive: NewArchive)
     : Task =
@@ -87,6 +88,9 @@ let private copyNewArchiveAsync
             |> progressReport
 
             do! copyArchiveAsync archive ai
+
+            if ai.LastOne && deleteArchives then
+                do File.Delete ai.Path
     }
 
 let private foldEntryFirstAndLast (state: FirstAndLastEntries) (entry: string) : FirstAndLastEntries =
@@ -175,11 +179,12 @@ let megreBooksAsync (parameters: BooksMergerParameters) : Task<unit> =
 
 
         for newArchive in newArchives do
-            do! copyNewArchiveAsync parameters.OutputPath parameters.Prefix parameters.ProgressReport newArchive
+            do!
+                copyNewArchiveAsync
+                    parameters.OutputPath
+                    parameters.Prefix
+                    (not parameters.KeepArchives)
+                    parameters.ProgressReport
+                    newArchive
 
-        if not parameters.KeepArchives then
-            for oldArchive in archives do
-                $"Removing {oldArchive}" |> parameters.ProgressReport
-
-                do File.Delete oldArchive
     }
