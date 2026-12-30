@@ -4,7 +4,7 @@ Console application for importing inpx to sqlite database
 
 ## Build requirements
 
-- .NET SDK 8.0+
+- .NET SDK 10.0+
 
 ## Build from source files
 
