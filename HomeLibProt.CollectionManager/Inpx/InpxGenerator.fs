@@ -256,7 +256,7 @@ let private importGenreList (connection: DbConnection) (inpx: ZipArchive) : Task
 
         let genres = Genres.GetGenresInpxEntitiesAsync connection
 
-        let genreEnumerator = genres.GetAsyncEnumerator()
+        use genreEnumerator = genres.GetAsyncEnumerator()
 
         while! genreEnumerator.MoveNextAsync() do
             do! sw.WriteLineAsync(genreEnumerator.Current |> genreInpxEntityToString)

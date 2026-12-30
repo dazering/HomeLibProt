@@ -124,7 +124,7 @@ let private import (maxCountLeafs: int) (progressReport: string -> unit) (connec
         let mutable currentKey = String.Empty
 
         let authors = Authors.GetAuthorsFilterByIncludedLanguageAsync connection
-        let enumerator = authors.GetAsyncEnumerator()
+        use enumerator = authors.GetAsyncEnumerator()
 
         while! enumerator.MoveNextAsync() do
             let author = enumerator.Current

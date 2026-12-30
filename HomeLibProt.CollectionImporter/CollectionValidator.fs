@@ -40,7 +40,7 @@ let private findAbsentFilesAsync
     : Task<List<string>> =
     task {
         let folderEntities = Books.GetArchiveEntitiesByArchiveIdAsync(connection, archiveId)
-        let enumerator = folderEntities.GetAsyncEnumerator()
+        use enumerator = folderEntities.GetAsyncEnumerator()
 
         let absentFiles = List<string>()
 
@@ -73,7 +73,7 @@ let private validateFolderAsync
 let private validate (pathToArchives: string) (progressReport: string -> unit) (connection: DbConnection) : Task =
     task {
         let archives = Archives.GetArchivesAsync connection
-        let archiveEnumerator = archives.GetAsyncEnumerator()
+        use archiveEnumerator = archives.GetAsyncEnumerator()
 
         while! archiveEnumerator.MoveNextAsync() do
             let archive = archiveEnumerator.Current
