@@ -1,6 +1,6 @@
 module HomeLibProt.CollectionManager.SqlDumps.Flibusta
 
-let url = "http://https.flibusta.is/sql/"
+let url = "https://https.flibusta.is/sql/"
 
 let authors = "lib.libavtorname.sql.gz"
 

@@ -43,7 +43,7 @@ module private RegExGroups =
     let first = "first"
 
 module private Flibusta =
-    let url = "http://https.flibusta.is/daily/"
+    let url = "https://https.flibusta.is/daily/"
 
 module private FlibustaRegEx =
     open RegExGroups
