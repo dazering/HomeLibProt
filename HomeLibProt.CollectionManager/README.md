@@ -4,7 +4,7 @@ Console application for managing collection
 
 ## Build requirements
 
-- .NET SDK 8.0+
+- .NET SDK 10.0+
 
 ## Build from source files
 
@@ -259,7 +259,7 @@ FlibustaGetMonthlyUpdateFb2AndUsr.sh {InpxPath} {LibraryPath}
 #### Steps
 
 1. Creating monthly archive from `LibraryPath` in `LibraryPath` with name `f.fb2-{firstBookNumber}-{lastBookNumber}.zip` from archives coppesponding filter `{currentYear}-{currentMonth}-f.fb2-*.zip`
-2. Creating monthly archive from `LibraryPath` in `LibraryPath` with name `f.fb2-{firstBookNumber}-{lastBookNumber}.zip` from archives coppesponding filter `{currentYear}-{currentMonth}-f.usr-*.zip`
+2. Creating monthly archive from `LibraryPath` in `LibraryPath` with name `f.usr-{firstBookNumber}-{lastBookNumber}.zip` from archives coppesponding filter `{currentYear}-{currentMonth}-f.usr-*.zip`
 3. Downloading sql dumps from Flibusta to `flibusta_sql_dumps` directory
 4. Importing sql dumps to sqlite database
 5. Generating inpx from sqlite database to `flibusta_sql_dumps/flibusta_fb2_local.inpx`
